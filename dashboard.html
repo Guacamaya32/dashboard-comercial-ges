@@ -6411,7 +6411,7 @@ function renderFinalizados(){
           if(c.dataset.label==='Ejecutado') return 'Ejecutado: '+fmt(mesFin[i])+' ('+mesPct[i]+'%)';
           return 'Pendiente: '+fmt(mesRem[i]);
         },
-        afterBody:function(it){return['Total asignado: '+fmt(mesAsig[it[0].dataIndex])];}
+        afterBody:function(it){var i=it[0].dataIndex;return['Total a alcanzar: '+fmt(mesFin[i]+mesRem[i])+' (asignado: '+fmt(mesAsig[i])+')'];}
       }}
     })}),
     plugins:[{id:'barLabels',afterDatasetsDraw:function(chart){
@@ -6419,12 +6419,12 @@ function renderFinalizados(){
       var metaEj=chart.getDatasetMeta(0); // Ejecutado (barra inferior del stack)
       var metaPend=chart.getDatasetMeta(1); // Pendiente (define el tope del stack)
       ctx.save();
-      // 1) Valor mensual (USD) como etiqueta arriba de cada barra apilada
+      // 1) Total del mes (ejecutado + pendiente) como etiqueta arriba de cada barra apilada
       ctx.font='bold 9px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';
       metaPend.data.forEach(function(bar,i){
         if(!mesAsig[i])return;
         ctx.fillStyle='#3D4D63';
-        ctx.fillText(fmt(mesFin[i]),bar.x,bar.y-3);
+        ctx.fillText(fmt(mesFin[i]+mesRem[i]),bar.x,bar.y-3); // total a alcanzar = ejecutado + pendiente
       });
       // 2) Porcentaje ejecutado DENTRO de la barra Ejecutado, con contraste según el color de fondo
       ctx.textBaseline='middle';
